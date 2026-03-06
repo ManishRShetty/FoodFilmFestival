@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The CSBS Alpha-Beta Fest: Food & Film</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --blue: #0d2b4f;
@@ -22,7 +24,10 @@
             overflow-x: hidden;
         }
 
-        h1, h2, h3, h4 {
+        h1,
+        h2,
+        h3,
+        h4 {
             font-family: 'Bebas Neue', cursive;
             letter-spacing: 2px;
             margin: 0;
@@ -32,21 +37,38 @@
         .hero {
             background-color: var(--blue);
             text-align: center;
-            padding: 100px 20px;
+            padding: 60px 20px;
             position: relative;
-            background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.05) 0%, transparent 20%), 
-                              radial-gradient(circle at 90% 80%, rgba(255,255,255,0.05) 0%, transparent 20%);
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 20%);
         }
 
-        .hero::before, .hero::after {
+        @media (min-width: 768px) {
+            .hero {
+                padding: 100px 20px;
+            }
+        }
+
+        .hero::before,
+        .hero::after {
             content: '🎬 🍿 🍔 🎥';
             position: absolute;
             font-size: 3rem;
             opacity: 0.2;
             pointer-events: none;
         }
-        .hero::before { top: 10%; left: 5%; transform: rotate(-15deg); }
-        .hero::after { bottom: 10%; right: 5%; transform: rotate(15deg); }
+
+        .hero::before {
+            top: 10%;
+            left: 5%;
+            transform: rotate(-15deg);
+        }
+
+        .hero::after {
+            bottom: 10%;
+            right: 5%;
+            transform: rotate(15deg);
+        }
 
         .dept-title {
             font-size: 1rem;
@@ -58,15 +80,17 @@
         }
 
         .main-title {
-            font-size: 4.5rem;
+            font-size: 3.5rem;
             color: var(--yellow);
             line-height: 1.1;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         }
-        
+
         @media (min-width: 768px) {
-            .main-title { font-size: 6rem; }
+            .main-title {
+                font-size: 6rem;
+            }
         }
 
         .film-strip {
@@ -76,6 +100,19 @@
             border-top: 5px dashed #fff;
             border-bottom: 5px dashed #fff;
             margin: 20px 0;
+        }
+
+        .film-strip h2 {
+            font-size: 2.5rem;
+            color: var(--yellow);
+            display: inline;
+            text-shadow: none;
+        }
+
+        @media (min-width: 768px) {
+            .film-strip h2 {
+                font-size: 4rem;
+            }
         }
 
         .subtitle {
@@ -89,14 +126,16 @@
             font-size: 1.1rem;
             font-weight: 600;
             line-height: 1.6;
-            background: rgba(0,0,0,0.2);
+            background: rgba(0, 0, 0, 0.2);
             display: inline-block;
             padding: 20px 40px;
             border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .hero-details p { margin: 5px 0; }
+        .hero-details p {
+            margin: 5px 0;
+        }
 
         /* Brochure Sections Grid for Desktop */
         .panels-container {
@@ -111,7 +150,13 @@
         }
 
         .panel {
-            padding: 60px 40px;
+            padding: 40px 20px;
+        }
+
+        @media (min-width: 768px) {
+            .panel {
+                padding: 60px 40px;
+            }
         }
 
         .panel h2 {
@@ -133,7 +178,8 @@
             margin-top: 20px;
         }
 
-        .panel-about p, .panel-about li {
+        .panel-about p,
+        .panel-about li {
             font-size: 1rem;
             line-height: 1.6;
             margin-bottom: 15px;
@@ -151,8 +197,15 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
             font-size: 0.95rem;
+            min-width: 500px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 20px;
         }
 
         th {
@@ -162,22 +215,22 @@
             font-family: 'Bebas Neue', cursive;
             font-size: 1.3rem;
             letter-spacing: 1px;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         td {
             padding: 15px;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             text-align: center;
         }
-        
+
         td:first-child {
             font-weight: bold;
             color: var(--yellow);
         }
-        
+
         td:not(:first-child) {
-            background-color: rgba(255,255,255,0.05);
+            background-color: rgba(255, 255, 255, 0.05);
         }
 
         /* Tickets Panel */
@@ -188,9 +241,9 @@
 
         .panel-tickets h2 {
             color: var(--blue);
-            text-shadow: 1px 1px 0px rgba(255,255,255,0.3);
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.3);
         }
-        
+
         .panel-tickets h3 {
             font-size: 1.8rem;
             color: var(--blue);
@@ -215,7 +268,7 @@
             color: #333;
             font-weight: bold;
             border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
         }
 
         /* Contact & Sponsors */
@@ -223,15 +276,17 @@
             background-color: var(--blue);
             display: grid;
             grid-template-columns: 1fr;
-            padding: 60px 40px;
+            padding: 40px 20px;
             position: relative;
             border-top: 5px solid var(--orange);
+            gap: 20px;
         }
-        
+
         @media (min-width: 768px) {
             .footer-panel {
                 grid-template-columns: 1fr 1fr;
                 gap: 40px;
+                padding: 60px 40px;
             }
         }
 
@@ -255,34 +310,34 @@
             margin: 20px 0;
             font-weight: bold;
             text-transform: uppercase;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
         }
-        
+
         .design-accents {
             display: flex;
             justify-content: center;
             gap: 20px;
             margin-top: 40px;
             font-size: 2rem;
-            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.5));
+            filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
         }
-
     </style>
 </head>
+
 <body>
 
     <!-- Hero / Front Panel -->
     <header class="hero">
         <div class="dept-title">Department of Computer Science and Business System (CSBS)<br>presents</div>
-        
+
         <h1 class="main-title">THE CSBS<br>ALPHA-BETA FEST:</h1>
-        
+
         <div class="film-strip">
-            <h2 style="font-size: 4rem; color: var(--yellow); display: inline; text-shadow: none;">FOOD & FILM</h2>
+            <h2>FOOD & FILM</h2>
         </div>
-        
+
         <div class="subtitle">*Where Innovation Meets Appetite.*</div>
-        
+
         <div class="hero-details">
             <p>[Insert Date 1] & [Insert Date 2]</p>
             <p>College Main Grounds & Auditorium</p>
@@ -292,72 +347,78 @@
 
     <!-- 3 Panels Container -->
     <div class="panels-container">
-        
+
         <!-- About Panel -->
         <section class="panel panel-about">
             <h2>About the Event</h2>
-            
+
             <h3>Vision</h3>
-            <p>The Department of CSBS believes in the synergy of technical precision and creative enterprise. This festival is curated to provide a platform for student entrepreneurs to showcase their culinary ventures while celebrating the global art of cinema.</p>
-            
+            <p>The Department of CSBS believes in the synergy of technical precision and creative enterprise. This
+                festival is curated to provide a platform for student entrepreneurs to showcase their culinary ventures
+                while celebrating the global art of cinema.</p>
+
             <h3>Highlights</h3>
             <p><b>Gourmet Alley:</b> A diverse range of food stalls managed by student teams.</p>
             <p><b>Cine-Sphere:</b> Back-to-back screenings of critically acclaimed international and indie films.</p>
-            <p><b>Tech-Bite Awards:</b> Recognizing the most innovative food stall business model and the best student short film.</p>
+            <p><b>Tech-Bite Awards:</b> Recognizing the most innovative food stall business model and the best student
+                short film.</p>
         </section>
 
         <!-- Schedule Panel -->
         <section class="panel panel-schedule">
             <h2>Schedule of Events</h2>
-            
-            <table>
-                <thead>
-                    <tr>
-                        <th>Time</th>
-                        <th>Day 1:<br>The Flavor Launch</th>
-                        <th>Day 2:<br>The Cinematic Finale</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>10:00 AM</td>
-                        <td>Grand Opening Ceremony</td>
-                        <td>Student Short Film Showcase</td>
-                    </tr>
-                    <tr>
-                        <td>12:00 PM</td>
-                        <td>Food Stalls Go Live</td>
-                        <td>Global Cinema Matinee</td>
-                    </tr>
-                    <tr>
-                        <td>03:00 PM</td>
-                        <td>"Business of Food" Seminar</td>
-                        <td>Panel Discussion: AI in Film</td>
-                    </tr>
-                    <tr>
-                        <td>06:00 PM</td>
-                        <td>Evening Musical Unplugged</td>
-                        <td>Awards & Closing Gala</td>
-                    </tr>
-                </tbody>
-            </table>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Day 1:<br>The Flavor Launch</th>
+                            <th>Day 2:<br>The Cinematic Finale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10:00 AM</td>
+                            <td>Grand Opening Ceremony</td>
+                            <td>Student Short Film Showcase</td>
+                        </tr>
+                        <tr>
+                            <td>12:00 PM</td>
+                            <td>Food Stalls Go Live</td>
+                            <td>Global Cinema Matinee</td>
+                        </tr>
+                        <tr>
+                            <td>03:00 PM</td>
+                            <td>"Business of Food" Seminar</td>
+                            <td>Panel Discussion: AI in Film</td>
+                        </tr>
+                        <tr>
+                            <td>06:00 PM</td>
+                            <td>Evening Musical Unplugged</td>
+                            <td>Awards & Closing Gala</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- Tickets Panel -->
         <section class="panel panel-tickets">
             <h2>Stall & Ticket Info</h2>
-            
+
             <h3>For the Foodies</h3>
-            <p>Entry to the food festival area is free for all students and faculty with a valid ID card. Digital payments (UPI) are preferred at all stalls.</p>
-            
+            <p>Entry to the food festival area is free for all students and faculty with a valid ID card. Digital
+                payments (UPI) are preferred at all stalls.</p>
+
             <h3>For the Cinephiles</h3>
             <p>Movie screenings require a Cine-Pass.</p>
             <p>Single Screening: ₹[Insert Amount]<br>
-            Festival All-Access Pass: ₹[Insert Amount]</p>
-            
+                Festival All-Access Pass: ₹[Insert Amount]</p>
+
             <h3>Registration</h3>
             <p>Scan the QR code below to register your food stall or to book your movie tickets in advance.</p>
-            
+
             <div class="qr-placeholder">
                 [QR Code]
             </div>
@@ -370,17 +431,17 @@
         <div>
             <h3>Formal Details & Contact</h3>
             <p><b>Organizing Committee:</b><br>
-            Event Chair: [Insert Faculty Name]<br>
-            Student Coordinator: [Insert Name]<br>
-            Technical Head: [Insert Name]</p>
-            
+                Event Chair: [Insert Faculty Name]<br>
+                Student Coordinator: [Insert Name]<br>
+                Technical Head: [Insert Name]</p>
+
             <p><b>Contact Us:</b><br>
-            Department of Computer Science and Business System<br>
-            Email: csbs-events@college.edu<br>
-            Phone: +91-XXXXX-XXXXX<br>
-            Follow us on Instagram: @CSBS_Fest_2026</p>
+                Department of Computer Science and Business System<br>
+                Email: csbs-events@college.edu<br>
+                Phone: +91-XXXXX-XXXXX<br>
+                Follow us on Instagram: @CSBS_Fest_2026</p>
         </div>
-        
+
         <div>
             <h3>Our Sponsors</h3>
             <div class="sponsor-box">
@@ -393,4 +454,5 @@
     </footer>
 
 </body>
+
 </html>
